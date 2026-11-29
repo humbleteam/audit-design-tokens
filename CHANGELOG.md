@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.17.0] - 2026-11-29
+
+- `SKILL.md` edge case: a token reference with a literal fallback, such as `var(--brand, #2563eb)`. Not a raw value; a fallback that differs from the token's defined value opens one row at the severity of a raw literal of that category.
+
 ## [1.16.0] - 2026-11-24
 
 - `README.md` FAQ: new answer on values computed from a token, such as `darken(theme.primary, 0.1)`. They derive from a token and open no row; only literals that reference no token are flagged, matching the CSS-in-JS edge case in `SKILL.md`.

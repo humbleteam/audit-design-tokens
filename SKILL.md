@@ -406,6 +406,12 @@ say so plainly - "no P0 findings" is a valid and common result.
   on to eight is the considered scale rather than the finding, so it is offered and not
   assumed - and the plan names the values it kept so a reader is not left wondering which
   of the thirteen are still there.
+- **A token reference with a literal fallback.** `var(--brand, #2563eb)` references a token,
+  so it is not a raw value. Compare the fallback with the token's defined value: if they
+  match, there is no row. If they differ, open one row in the matching category at the
+  severity a raw literal of that category would get, because the fallback is what renders
+  whenever the token fails to resolve, and the suggested fix is to match the fallback to the
+  token or drop it.
 - **CSS-in-JS with computed values.** If a color or spacing value is computed at runtime
   (e.g. `darken(theme.primary, 0.1)`), do not flag it as raw - it already derives from a
   token. Only flag literals that do not reference any token.

@@ -90,6 +90,11 @@ Walk `.css`, `.scss`, `.less`, `.tsx`, `.jsx`, `.ts`, `.js`, `.vue`, `.svelte`, 
 `style=` attributes in `.html`. Skip `node_modules`, `dist`, `build`, `.next`, `vendor`, and
 lockfiles. For each category below, collect every match with its file and line number.
 
+A literal that is the fallback inside a token reference - the `#2563eb` in
+`var(--brand, #2563eb)`, the `13px` in `var(--space-3, 13px)` - is not matched as a raw value
+by any category below. It sits beside a token reference rather than in place of one, so it is
+checked against that token instead, per the fallback edge case at the end of this file.
+
 - **Raw colors outside token definitions.** Any `#rrggbb`, `#rgb`, `rgb(...)`, `rgba(...)`,
   `hsl(...)`, or `hsla(...)` literal that is not itself the right-hand side of a token
   definition found in Step 1. This is the highest-value category - it is what makes theming

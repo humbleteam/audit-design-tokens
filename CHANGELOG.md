@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.17.1] - 2026-12-04
+
+- Step 2 read "any literal that is not itself the right-hand side of a token definition" as a raw color, which takes in the `#2563eb` of `var(--brand, #2563eb)`, while the fallback edge case added in 1.17.0 says that same literal is not a raw value. A reader working through Step 2 in order flagged the fallback before reaching the edge case that clears it.
+- Step 2 now states, before the category list, that a fallback literal inside a token reference is matched by no category and is checked against its own token per the edge case. Patch: the edge case already decided the behavior; no severity or row rule moved.
+
 ## [1.17.0] - 2026-11-29
 
 - `SKILL.md` edge case: a token reference with a literal fallback, such as `var(--brand, #2563eb)`. Not a raw value; a fallback that differs from the token's defined value opens one row at the severity of a raw literal of that category.

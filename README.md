@@ -258,6 +258,14 @@ raw drift and opens no row. Only literals that reference no token at all are fla
 same derived shade is computed in many places, that is a design question about adding a named
 token, not a drift finding.
 
+**Does it flag the fallback in `var(--brand, #2563eb)`?**
+Not as a raw color. The literal sits beside a token reference rather than in place of one,
+so the skill checks it against that token's defined value instead. If the two match, there
+is no row. If they differ, the fallback opens one row at the severity a raw literal of that
+category would get - for a color, P0 on an interactive state or inside a component that also
+renders under another theme, P1 otherwise - because the fallback is what renders whenever
+the token fails to resolve. The suggested fix is to match the fallback to the token or drop it.
+
 ## Related skills
 
 Part of a 10-skill open-source kit for design teams by Humbleteam.

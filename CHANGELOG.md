@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.18.0] - 2026-12-09
+
+- `README.md` FAQ: new answer on a token reference with a literal fallback, such as `var(--brand, #2563eb)`. The fallback is not a raw color; it is checked against the token's defined value, opens no row when the two match, and opens one row at a raw literal's severity when they differ, with match-or-drop as the fix. The README now carries the rule the 1.17.0 edge case and the 1.17.1 Step 2 fix put in `SKILL.md`.
+
 ## [1.17.1] - 2026-12-04
 
 - Step 2 read "any literal that is not itself the right-hand side of a token definition" as a raw color, which takes in the `#2563eb` of `var(--brand, #2563eb)`, while the fallback edge case added in 1.17.0 says that same literal is not a raw value. A reader working through Step 2 in order flagged the fallback before reaching the edge case that clears it.

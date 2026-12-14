@@ -198,7 +198,10 @@ is consistent enough to paste straight into a ticket or a PR description.
 **How do I find hardcoded colors in my codebase?**
 Ask Claude Code to audit design tokens with this skill installed. It locates your token
 definitions first, then scans CSS, SCSS, JSX/TSX, Vue, Svelte, and inline styles for any
-color literal that does not match one, returning a file:line for each.
+color literal that does not match one, returning a file:line for each. That covers hex
+(including 8-digit hex with alpha), `rgb()`, `hsl()` and `oklch()` values, and named colors
+like `white` when they are the value of a color property. `transparent`, `currentColor` and
+`inherit` are not counted, because they carry no color of their own to route through a token.
 
 **What is design token drift?**
 Drift is any value in the codebase that should route through a design token but does not -

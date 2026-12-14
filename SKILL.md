@@ -95,10 +95,22 @@ A literal that is the fallback inside a token reference - the `#2563eb` in
 by any category below. It sits beside a token reference rather than in place of one, so it is
 checked against that token instead, per the fallback edge case at the end of this file.
 
-- **Raw colors outside token definitions.** Any `#rrggbb`, `#rgb`, `rgb(...)`, `rgba(...)`,
-  `hsl(...)`, or `hsla(...)` literal that is not itself the right-hand side of a token
+- **Raw colors outside token definitions.** Any `#rrggbb`, `#rgb`, `#rrggbbaa`, `#rgba`,
+  `rgb(...)`, `rgba(...)`, `hsl(...)`, `hsla(...)`, or `oklch(...)` literal, or a named CSS
+  color such as `white`, `black` or `red`, that is not itself the right-hand side of a token
   definition found in Step 1. This is the highest-value category - it is what makes theming
   and dark mode break.
+
+  The list matches every color shape Step 1 accepts as a token, because a value that could
+  have been a token is drift when it is not one. `color: white` on a button is as raw as
+  `color: #FFFFFF`, and a scan narrowed to hex and the older functions leaves it uncounted
+  while the summary reads clean. A named color is matched only as the value of a
+  color-bearing property - `color`, `background`/`background-color`, `border-*`, `outline-*`,
+  `fill`, `stroke`, or the color ending a `box-shadow` - since the same word anywhere else is
+  a class name, a string or an identifier. The keywords `transparent`, `currentColor`,
+  `inherit`, `initial`, `unset` and `revert` are not raw colors and open no row:
+  `currentColor` and the global keywords take their color from somewhere else, and
+  `transparent` carries no hue a theme could swap.
 - **Off-scale spacing.** Any `margin`, `padding`, `gap`, `top/right/bottom/left`, or `width/
   height` value in `px` or `rem` that is not a multiple of the codebase's spacing base and is
   not itself a spacing token reference. `padding: 13px` on a 4px scale is drift;

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.19.0] - 2026-12-14
+
+- Step 2's raw-color list matched `#rrggbb`, `#rgb`, `rgb()`, `rgba()`, `hsl()` and `hsla()`, while Step 1 accepts `oklch()` and named CSS colors as token values. A literal in one of the missing shapes - `color: white`, `oklch(...)`, an 8-digit hex with alpha - was never counted, so the summary could read clean over real drift. The list now matches every shape Step 1 accepts, plus `#rrggbbaa` and `#rgba`; a named color is matched only as the value of a color-bearing property; `transparent`, `currentColor`, `inherit`, `initial`, `unset` and `revert` open no row. README FAQ on finding hardcoded colors matched.
+
 ## [1.18.0] - 2026-12-09
 
 - `README.md` FAQ: new answer on a token reference with a literal fallback, such as `var(--brand, #2563eb)`. The fallback is not a raw color; it is checked against the token's defined value, opens no row when the two match, and opens one row at a raw literal's severity when they differ, with match-or-drop as the fix. The README now carries the rule the 1.17.0 edge case and the 1.17.1 Step 2 fix put in `SKILL.md`.

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.20.0] - 2026-12-19
+
+- `SKILL.md` edge case: a token whose value is another token, such as `--color-primary: var(--blue-600)`. A reference matched no row of Step 1's shape table, so a semantic tier over a primitive palette landed in no category and literals were matched to primitives only. The alias is now classified by the value its chain ends on, per theme, and recorded with both; an alias and its primitive, or two aliases sharing one primitive, are never a near-duplicate pair; `Nearest token` names the alias whose role matches the literal's declaration, with the primitive in brackets; a chain that never resolves is one gap line, no row and no count.
+
 ## [1.19.0] - 2026-12-14
 
 - Step 2's raw-color list matched `#rrggbb`, `#rgb`, `rgb()`, `rgba()`, `hsl()` and `hsla()`, while Step 1 accepts `oklch()` and named CSS colors as token values. A literal in one of the missing shapes - `color: white`, `oklch(...)`, an 8-digit hex with alpha - was never counted, so the summary could read clean over real drift. The list now matches every shape Step 1 accepts, plus `#rrggbbaa` and `#rgba`; a named color is matched only as the value of a color-bearing property; `transparent`, `currentColor`, `inherit`, `initial`, `unset` and `revert` open no row. README FAQ on finding hardcoded colors matched.

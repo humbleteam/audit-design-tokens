@@ -429,6 +429,26 @@ say so plainly - "no P0 findings" is a valid and common result.
   severity a raw literal of that category would get, because the fallback is what renders
   whenever the token fails to resolve, and the suggested fix is to match the fallback to the
   token or drop it.
+- **A token whose value is another token.** `--color-primary: var(--blue-600)` is a semantic
+  token over a primitive palette, the common two-tier shape. Its value is a reference, which
+  matches no row of Step 1's shape table, so read as written the whole semantic tier lands in
+  no category: its call sites are checked against nothing, and every literal is matched to a
+  primitive instead of the name the team actually uses. Follow the reference to the value it
+  ends on and classify the alias by that value, inside the theme being read, since a dark block
+  may point the same alias at a different primitive. Record both, as
+  `--color-primary -> --blue-600 (#2563EB)`. A theme object does the same with
+  `primary: colors.blue[600]`, and the same rule applies. Then:
+  - An alias and the token it resolves to are never a near-duplicate pair. Equal values are
+    the alias doing its job, the same reading as one name across two themes. Two aliases that
+    resolve to one primitive are not a pair either: they name two roles that share a value.
+  - The `Nearest token` for a literal that matches an aliased primitive is the alias whose
+    role matches the literal's declaration, read the way Step 2 reads roles, with the
+    primitive in brackets: `--color-text-link (--blue-600, #2563EB)`. When no alias has that
+    role, the cell names the primitive.
+  - A chain that never ends on a value, because it points at a name Step 1 did not find or
+    loops back on itself, leaves the alias with no value and no category. It is worth one line as a gap, like a
+    name missing from a theme override, and it opens no row and enters no count: nothing in
+    the code bypassed a token.
 - **CSS-in-JS with computed values.** If a color or spacing value is computed at runtime
   (e.g. `darken(theme.primary, 0.1)`), do not flag it as raw - it already derives from a
   token. Only flag literals that do not reference any token.

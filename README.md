@@ -269,6 +269,19 @@ category would get - for a color, P0 on an interactive state or inside a compone
 renders under another theme, P1 otherwise - because the fallback is what renders whenever
 the token fails to resolve. The suggested fix is to match the fallback to the token or drop it.
 
+**Does it handle semantic tokens over a primitive palette, like `--color-primary: var(--blue-600)`?**
+Yes. A token whose value is another token is followed to the value it ends on and recorded
+with both, as `--color-primary -> --blue-600 (#2563EB)`. The same goes for
+`primary: colors.blue[600]` in a theme object. The chain is read per theme, since a dark block
+may point the same name at a different primitive. An alias and its primitive are never
+reported as a near-duplicate pair, and neither are two aliases that share one primitive: they
+name two roles with one value. When a raw literal matches an aliased primitive, the
+`Nearest token` cell names the alias whose role fits where the literal is used, with the
+primitive in brackets: `--color-text-link (--blue-600, #2563EB)`. A chain that never ends on
+a value, because it points at a name that does not exist or loops back on itself, is one gap
+line in the report. It opens no row and enters no count, because nothing in the code bypassed
+a token.
+
 ## Related skills
 
 Part of a 10-skill open-source kit for design teams by Humbleteam.

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.21.0] - 2026-12-24
+
+- `README.md` FAQ: new answer on semantic tokens over a primitive palette, such as `--color-primary: var(--blue-600)` or `primary: colors.blue[600]`. The alias is followed to the value it ends on, per theme, and recorded with both; an alias and its primitive, or two aliases on one primitive, are never a near-duplicate pair; `Nearest token` names the alias whose role fits the literal, primitive in brackets; a chain that never resolves is one gap line, no row and no count. The README now carries the rule the 1.20.0 edge case put in `SKILL.md`.
+
 ## [1.20.0] - 2026-12-19
 
 - `SKILL.md` edge case: a token whose value is another token, such as `--color-primary: var(--blue-600)`. A reference matched no row of Step 1's shape table, so a semantic tier over a primitive palette landed in no category and literals were matched to primitives only. The alias is now classified by the value its chain ends on, per theme, and recorded with both; an alias and its primitive, or two aliases sharing one primitive, are never a near-duplicate pair; `Nearest token` names the alias whose role matches the literal's declaration, with the primitive in brackets; a chain that never resolves is one gap line, no row and no count.

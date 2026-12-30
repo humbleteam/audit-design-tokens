@@ -146,6 +146,66 @@ replacing it, so they are named in the split instead of billed twice. Font sizes
 shadow are inventory counts: all three sit inside their thresholds, which the summary prints
 beside each count, so they are listed by value and open no rows at all.
 
+### Semantic tokens over a primitive palette
+
+A second illustrative example, also fictional. `src/styles/tokens.css` defines four primitives
+(`--blue-600: #2563EB`, `--blue-700: #1D4ED8`, `--gray-50: #F9FAFB`, `--gray-900: #111827`),
+two spacing steps, and six semantic tokens that point at the primitives instead of holding a
+value: `--color-text-link: var(--blue-600)`, `--color-action: var(--blue-600)`,
+`--color-action-hover: var(--blue-700)`, `--color-surface: var(--gray-50)`,
+`--color-text: var(--gray-900)` and `--color-accent: var(--brand-500)`. A
+`[data-theme=dark]` block points `--color-surface` at `--gray-900` and `--color-text` at
+`--gray-50`. `--color-action` is used as a button background, `--color-action-hover` as a
+hover background, and `--color-text-link` as link text.
+
+```markdown
+# Design token audit - src/
+
+## Summary
+- Token sources found: CSS custom properties (12 tokens: 4 color primitives, 6 semantic aliases, 2 spacing)
+- Themes found: default (:root), [data-theme=dark]
+- Categories with a baseline: color, spacing · no baseline: radius, shadow, z-index
+- Raw colors outside tokens: 3
+- Off-scale spacing values: 0
+- Near-duplicate color pairs: 0 (0 token-to-token, 0 dissolved by the raw-color rows)
+- Distinct font sizes in use: 6 (12, 14, 16, 18, 24, 32px - target: 10 or fewer)
+- Radius variants: 2 (4, 8px - target: 4 or fewer) · Shadow variants: 0 (target: 3 or fewer)
+- Hardcoded z-index values: 0
+
+## P0 - breaks theming
+
+| File:line | Value | Nearest token | Suggested fix |
+|---|---|---|---|
+| src/components/Button.tsx:31 | #1D4ED8 | --color-action-hover (--blue-700, #1D4ED8) | hover background - replace with var(--color-action-hover) |
+
+## P1 - scale drift
+
+| File:line | Value | Nearest token | Suggested fix |
+|---|---|---|---|
+| src/marketing/Pricing.tsx:22 | #2563EB | --color-text-link (--blue-600, #2563EB) | text color - replace with var(--color-text-link), not var(--color-action), which is a background; no state and no theme, so it can wait for the next touch |
+| src/marketing/Pricing.tsx:40 | #111827 | --gray-900 (#111827) | border color - no alias over --gray-900 carries a border role, so replace with var(--gray-900); no state and no theme, so it can wait for the next touch |
+
+## Consolidation plan
+1. Replace #1D4ED8 on the hover rule in Button.tsx:31 with var(--color-action-hover).
+2. Replace #2563EB in Pricing.tsx:22 with var(--color-text-link).
+3. Replace #111827 in Pricing.tsx:40 with var(--gray-900).
+
+Gap (no row, no count): --color-accent -> --brand-500, which no token source defines. The
+alias ends on no value, so it has no category. Define --brand-500, or point the alias at a
+primitive that exists.
+```
+
+Each alias is recorded with the primitive and the value it ends on, per theme, so the
+semantic tier is checked like any other token instead of landing in no category. The two
+`#2563EB` candidates show why role decides the `Nearest token` cell: `--color-text-link` and
+`--color-action` end on the same primitive, and the literal on a `color` declaration takes the
+alias whose call sites are text. The `#111827` row shows the other branch: the only alias over
+`--gray-900` is a text color, the literal is a border, so the cell names the primitive. The
+pair count is 0 by the alias rule, not by luck: each alias equals its primitive, and
+`--color-text-link` and `--color-action` share one, and none of those is a near-duplicate pair.
+The broken `--color-accent` chain is a gap line rather than a row, because no code bypassed a
+token. Three raw colors, three rows.
+
 ## How it works
 
 - **Token source first.** The skill locates the codebase's actual token definitions before

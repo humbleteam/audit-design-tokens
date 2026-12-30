@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.22.0] - 2026-12-30
+
+- `README.md` Example output: second worked example, for semantic tokens over a primitive palette. Six aliases over four primitives and a dark override; a hover literal matched to `--color-action-hover (--blue-700, #1D4ED8)` at P0; a text literal on `#2563EB` matched to `--color-text-link` rather than `--color-action`, which shares the primitive but is a background; a border literal with no border alias over `--gray-900` matched to the primitive itself; a near-duplicate count of 0 because an alias and its primitive, or two aliases on one primitive, are never a pair; an alias pointing at an undefined primitive written as one gap line, no row and no count. The README now shows the rule `SKILL.md` gained in 1.20.0 and the FAQ answer added in 1.21.0.
+
 ## [1.21.0] - 2026-12-24
 
 - `README.md` FAQ: new answer on semantic tokens over a primitive palette, such as `--color-primary: var(--blue-600)` or `primary: colors.blue[600]`. The alias is followed to the value it ends on, per theme, and recorded with both; an alias and its primitive, or two aliases on one primitive, are never a near-duplicate pair; `Nearest token` names the alias whose role fits the literal, primitive in brackets; a chain that never resolves is one gap line, no row and no count. The README now carries the rule the 1.20.0 edge case put in `SKILL.md`.
